@@ -7,17 +7,17 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/RaveNoX/go-jsonmerge"
+	"github.com/apapsch/go-jsonmerge/v2"
 )
 
-func printMergeErrors(file string, info *jsonmerge.Info) {
+func printMergeErrors(file string, info *jsonmerge.Merger) {
 	for _, err := range info.Errors {
 		fmt.Fprintf(os.Stderr, "%v: replace warning: %v\n", file, err)
 	}
 	fmt.Fprintln(os.Stderr)
 }
 
-func printReplaces(file string, info *jsonmerge.Info) {
+func printReplaces(file string, info *jsonmerge.Merger) {
 	var keys []string
 
 	for k := range info.Replaced {
@@ -39,7 +39,7 @@ func printReplaces(file string, info *jsonmerge.Info) {
 	fmt.Println()
 }
 
-func printPatch(file string, info *jsonmerge.Info) {
+func printPatch(file string, info *jsonmerge.Merger) {
 	m := make(map[string]interface{})
 
 	for k, v := range info.Replaced {
